@@ -34,7 +34,7 @@ function splitTop(sel: string): string[] {
 function embed(table: string, rows: Row[], select: string): Row[] {
   const parts = splitTop(select || "*");
   const rels = parts
-    .map((p) => p.match(/^(?:([a-zA-Z_]+):)?([a-zA-Z_]+)(?:![a-zA-Z_]+)?\((.*)\)$/s))
+    .map((p) => p.match(/^(?:([a-zA-Z_]+):)?([a-zA-Z_]+)(?:![a-zA-Z_]+)?\(([\s\S]*)\)$/))
     .filter(Boolean) as RegExpMatchArray[];
   if (!rels.length) return rows.map((r) => ({ ...r }));
   return rows.map((row) => {

@@ -1,0 +1,552 @@
+@import "tailwindcss";
+
+/*
+ * MIROON design tokens — exported from Figma
+ * (https://www.figma.com/design/bbxthDDb3Y7OtsOpb8dSxT/Miroon)
+ *
+ * Source pages: Assets → Color, Typography, Spacing, Radius, Shadows.
+ * Values below are copied verbatim from the Figma variable definitions /
+ * documentation tables. Keep this file in sync if the Figma tokens change.
+ */
+:root {
+  /* ---- Color primitives ---- */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f5f7fa;
+  --color-neutral-100: #f2f5f8;
+  --color-neutral-200: #e1e4ea;
+  --color-neutral-300: #cacfd8;
+  --color-neutral-400: #99a0ae;
+  --color-neutral-500: #717784;
+  --color-neutral-600: #525866;
+  --color-neutral-700: #2b303b;
+  --color-neutral-800: #222530;
+  --color-neutral-900: #181b25;
+  --color-neutral-950: #0e121b;
+
+  --color-brand-50: #fdf1f4;
+  --color-brand-100: #f9d4cc;
+  --color-brand-200: #f2a39e;
+  --color-brand-300: #dc696e;
+  --color-brand-400: #b94051;
+  --color-brand-500: #89122e;
+  --color-brand-600: #750d2e;
+  --color-brand-700: #61092f;
+  --color-brand-800: #50052c;
+  --color-brand-900: #41032a;
+
+  --color-success-50: #f7fef1;
+  --color-success-100: #ebf8cc;
+  --color-success-200: #d4f29c;
+  --color-success-300: #aad965;
+  --color-success-400: #7db43c;
+  --color-success-500: #47820e;
+  --color-success-600: #376f0a;
+  --color-success-700: #295d08;
+  --color-success-800: #1d4b03;
+  --color-success-900: #153e02;
+
+  --color-warning-50: #fffaf0;
+  --color-warning-100: #faf1c8;
+  --color-warning-200: #f7e094;
+  --color-warning-300: #e7c15c;
+  --color-warning-400: #cfa034;
+  --color-warning-500: #b07501;
+  --color-warning-600: #966000;
+  --color-warning-700: #7c4b00;
+  --color-warning-800: #663900;
+  --color-warning-900: #532d00;
+
+  --color-error-50: #fef3f1;
+  --color-error-100: #fce3cf;
+  --color-error-200: #f8c09f;
+  --color-error-300: #ec926f;
+  --color-error-400: #dc6648;
+  --color-error-500: #c42c15;
+  --color-error-600: #a7170f;
+  --color-error-700: #8d0a0f;
+  --color-error-800: #710610;
+  --color-error-900: #5f0415;
+
+  /* ---- Semantic color aliases ---- */
+  --color-bg-primary: var(--color-neutral-0);
+  --color-bg-secondary: var(--color-neutral-50);
+  --color-bg-tertiary: var(--color-neutral-100);
+  --color-bg-inverse: var(--color-neutral-900);
+
+  --color-text-primary: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-tertiary: var(--color-neutral-500);
+  --color-text-disabled: var(--color-neutral-400);
+  --color-text-inverse: var(--color-neutral-0);
+  --color-text-link: var(--color-brand-600);
+
+  --color-border-default: var(--color-neutral-200);
+  --color-border-subtle: var(--color-neutral-100);
+  --color-border-strong: var(--color-neutral-300);
+
+  --color-focus-ring: var(--color-brand-300);
+
+  --color-icon-primary: var(--color-brand-500);
+  --color-icon-secondary: var(--color-neutral-500);
+  --color-icon-disabled: var(--color-neutral-300);
+
+  --color-brand-bg: var(--color-brand-500);
+  --color-brand-bg-hover: var(--color-brand-600);
+  --color-brand-bg-pressed: var(--color-brand-700);
+  --color-brand-bg-subtle: var(--color-brand-300);
+  --color-brand-border: var(--color-brand-200);
+  --color-brand-text: var(--color-brand-600);
+  --color-brand-on-brand: var(--color-neutral-0);
+
+  /* NOTE: in the source Figma file, status-success-* is aliased to the
+     brand (maroon/pink) palette rather than the success-* green scale —
+     e.g. status-success-solid = brand-500, not success-500. Reproduced
+     faithfully below; flagged for the founder to confirm this is
+     intentional before it ships on "Paid" / "In stock" badges etc. */
+  --color-status-success-bg-subtle: var(--color-brand-50);
+  --color-status-success-border: var(--color-brand-200);
+  --color-status-success-text: var(--color-brand-600);
+  --color-status-success-solid: var(--color-brand-500);
+
+  --color-status-warning-bg-subtle: var(--color-warning-100);
+  --color-status-warning-border: var(--color-warning-200);
+  --color-status-warning-text: var(--color-warning-800);
+  --color-status-warning-solid: var(--color-warning-500);
+
+  --color-status-error-bg-subtle: var(--color-error-100);
+  --color-status-error-border: var(--color-error-200);
+  --color-status-error-text: var(--color-error-800);
+  --color-status-error-solid: var(--color-error-500);
+
+  /* ---- Radius scale (px) ---- */
+  --radius-none: 0px;
+  --radius-xxs: 2px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-4xl: 24px;
+  --radius-full: 9999px;
+  /* Height of buttons, inputs and selects. Storefront 56px; the admin panel overrides to 48px (.admin-ui). */
+  --control-height: 3.5rem;
+
+  /* ---- Spacing scale (px) ---- */
+  --spacing-none: 0px;
+  --spacing-xxs: 2px;
+  --spacing-xs: 4px;
+  --spacing-md: 8px;
+  --spacing-lg: 12px;
+  --spacing-xl: 16px;
+  --spacing-2xl: 20px;
+  --spacing-3xl: 24px;
+  --spacing-4xl: 32px;
+  --spacing-5xl: 40px;
+  --spacing-6xl: 48px;
+  --spacing-7xl: 64px;
+  --spacing-8xl: 80px;
+  --spacing-9xl: 96px;
+  --spacing-10xl: 128px;
+  --spacing-11xl: 160px;
+
+  /* ---- Shadows ---- */
+  --shadow-xs: 0px 1px 2px 0px rgba(228, 229, 231, 0.24);
+  --shadow-sm: 0px 2px 4px 0px rgba(27, 28, 29, 0.04);
+  --shadow-md: 0px 16px 32px -12px rgba(88, 92, 95, 0.1);
+  --shadow-lg: 0px 16px 40px -8px rgba(88, 92, 95, 0.16);
+  --shadow-xl: 0px 24px 56px -4px rgba(88, 92, 95, 0.16);
+  --shadow-2xl: 0px 40px 96px -8px rgba(88, 92, 95, 0.2);
+
+  /* Focus-ring effects (Figma "Focus/Button" and "Focus/Error" effect
+     styles) — a 3px outer ring plus a 1px inset ring. Used on inputs and
+     the primary button's focus/invalid states. The inset colors (#ec778d)
+     are literal effect-style values from Figma, not points on the error
+     scale, so they're hardcoded here rather than aliased to a token. */
+  --shadow-focus-brand: 0px 0px 0px 3px var(--color-brand-100),
+    inset 0px 0px 0px 1px var(--color-brand-600);
+  --shadow-focus-error: 0px 0px 0px 3px #fef2f3, inset 0px 0px 0px 1px #ec778d;
+
+  /* ---- Typography ---- */
+  /* Google Sans Flex, self-hosted via next/font/local (see src/app/layout.tsx)
+     from the licensed variable-font file under src/fonts. --font-google-sans-flex
+     is the CSS variable next/font generates; the system stack stays as a
+     fallback for the brief moment before the font file loads. */
+  --font-display: var(--font-google-sans-flex), var(--font-bangla), ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --text-display-2xl: 72px;
+  --leading-display-2xl: 90px;
+  --text-display-xl: 60px;
+  --leading-display-xl: 72px;
+  --text-display-lg: 48px;
+  --leading-display-lg: 60px;
+  --text-display-md: 36px;
+  --leading-display-md: 44px;
+  --text-display-sm: 30px;
+  --leading-display-sm: 38px;
+  --text-display-xs: 24px;
+  --leading-display-xs: 32px;
+
+  --text-xl: 20px;
+  --leading-xl: 30px;
+  --text-lg: 18px;
+  --leading-lg: 28px;
+  --text-md: 16px;
+  --leading-md: 24px;
+  --text-sm: 14px;
+  --leading-sm: 20px;
+  --text-xs: 12px;
+  --leading-xs: 16px;
+  --text-xxs: 10px;
+  --leading-xxs: 14px;
+
+  --tracking-regular: -0.1px;
+  --tracking-label: 5px;
+
+  /* Background app defaults */
+  --background: var(--color-bg-primary);
+  --foreground: var(--color-text-primary);
+
+  /* ---- Storefront aliases ----
+     The storefront (homepage) frames in Figma reference semantic names
+     that differ slightly from the admin dashboard's existing scale
+     (e.g. "background-primary" vs "bg-primary", "status-success-
+     background-subtle" vs "status-success-bg-subtle"). These are the
+     same colors under different names — aliased here rather than
+     duplicated, so both naming conventions resolve to one source of
+     truth. */
+  --color-background-primary: var(--color-bg-primary);
+  --color-background-secondary: var(--color-bg-secondary);
+  --color-background-tertiary: var(--color-bg-tertiary);
+  --color-background-inverse: var(--color-bg-inverse);
+  --color-status-success-background-subtle: var(--color-status-success-bg-subtle);
+  --color-status-warning-background-subtle: var(--color-status-warning-bg-subtle);
+  --color-status-error-background-subtle: var(--color-status-error-bg-subtle);
+
+  /* ---- Storefront literal scales ----
+     The homepage ("English/Homepage/Hi-Fi", node 4333:13913) binds most
+     of its literal color values to two Figma color STYLES — "Greyscale"
+     and "Primary" — that are close to, but not identical with, the
+     admin's neutral/brand color scale (e.g. Primary/50 is #FFF5F0 vs
+     brand-50's #fdf1f4). Kept as their own scale rather than
+     forced onto the admin tokens, so storefront colors stay pixel-exact
+     to Figma. */
+  --color-greyscale-0: #ffffff;
+  --color-greyscale-10: #f9f9f9;
+  --color-greyscale-15: #f3f3f4;
+  --color-greyscale-25: #e4e3e5;
+  --color-greyscale-200: #9e9da6;
+  --color-greyscale-400: #6d6c79;
+  --color-greyscale-500: #555463;
+  --color-greyscale-900: #0c0a20;
+
+  --color-primary-50: #fff5f0;
+  --color-primary-400: #b84050;
+  --color-primary-500: #89122e;
+  --color-primary-600: #750d2f;
+  --color-primary-900: #1a144f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-neutral-0: var(--color-neutral-0);
+  --color-neutral-50: var(--color-neutral-50);
+  --color-neutral-100: var(--color-neutral-100);
+  --color-neutral-200: var(--color-neutral-200);
+  --color-neutral-300: var(--color-neutral-300);
+  --color-neutral-400: var(--color-neutral-400);
+  --color-neutral-500: var(--color-neutral-500);
+  --color-neutral-600: var(--color-neutral-600);
+  --color-neutral-700: var(--color-neutral-700);
+  --color-neutral-800: var(--color-neutral-800);
+  --color-neutral-900: var(--color-neutral-900);
+  --color-neutral-950: var(--color-neutral-950);
+
+  --color-brand-50: var(--color-brand-50);
+  --color-brand-100: var(--color-brand-100);
+  --color-brand-200: var(--color-brand-200);
+  --color-brand-300: var(--color-brand-300);
+  --color-brand-400: var(--color-brand-400);
+  --color-brand-500: var(--color-brand-500);
+  --color-brand-600: var(--color-brand-600);
+  --color-brand-700: var(--color-brand-700);
+  --color-brand-800: var(--color-brand-800);
+  --color-brand-900: var(--color-brand-900);
+
+  --color-success-50: var(--color-success-50);
+  --color-success-100: var(--color-success-100);
+  --color-success-200: var(--color-success-200);
+  --color-success-300: var(--color-success-300);
+  --color-success-400: var(--color-success-400);
+  --color-success-500: var(--color-success-500);
+  --color-success-600: var(--color-success-600);
+  --color-success-700: var(--color-success-700);
+  --color-success-800: var(--color-success-800);
+  --color-success-900: var(--color-success-900);
+
+  --color-warning-50: var(--color-warning-50);
+  --color-warning-100: var(--color-warning-100);
+  --color-warning-200: var(--color-warning-200);
+  --color-warning-300: var(--color-warning-300);
+  --color-warning-400: var(--color-warning-400);
+  --color-warning-500: var(--color-warning-500);
+  --color-warning-600: var(--color-warning-600);
+  --color-warning-700: var(--color-warning-700);
+  --color-warning-800: var(--color-warning-800);
+  --color-warning-900: var(--color-warning-900);
+
+  --color-error-50: var(--color-error-50);
+  --color-error-100: var(--color-error-100);
+  --color-error-200: var(--color-error-200);
+  --color-error-300: var(--color-error-300);
+  --color-error-400: var(--color-error-400);
+  --color-error-500: var(--color-error-500);
+  --color-error-600: var(--color-error-600);
+  --color-error-700: var(--color-error-700);
+  --color-error-800: var(--color-error-800);
+  --color-error-900: var(--color-error-900);
+
+  --color-bg-primary: var(--color-bg-primary);
+  --color-bg-secondary: var(--color-bg-secondary);
+  --color-bg-tertiary: var(--color-bg-tertiary);
+  --color-bg-inverse: var(--color-bg-inverse);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-tertiary: var(--color-text-tertiary);
+  --color-text-disabled: var(--color-text-disabled);
+  --color-text-inverse: var(--color-text-inverse);
+  --color-text-link: var(--color-text-link);
+  --color-border-default: var(--color-border-default);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-strong: var(--color-border-strong);
+  --color-focus-ring: var(--color-focus-ring);
+  --color-icon-primary: var(--color-icon-primary);
+  --color-icon-secondary: var(--color-icon-secondary);
+  --color-icon-disabled: var(--color-icon-disabled);
+  --color-brand-bg: var(--color-brand-bg);
+  --color-brand-bg-hover: var(--color-brand-bg-hover);
+  --color-brand-bg-pressed: var(--color-brand-bg-pressed);
+  --color-brand-bg-subtle: var(--color-brand-bg-subtle);
+  --color-brand-border: var(--color-brand-border);
+  --color-brand-text: var(--color-brand-text);
+  --color-brand-on-brand: var(--color-brand-on-brand);
+  --color-status-success-bg-subtle: var(--color-status-success-bg-subtle);
+  --color-status-success-border: var(--color-status-success-border);
+  --color-status-success-text: var(--color-status-success-text);
+  --color-status-success-solid: var(--color-status-success-solid);
+  --color-status-warning-bg-subtle: var(--color-status-warning-bg-subtle);
+  --color-status-warning-border: var(--color-status-warning-border);
+  --color-status-warning-text: var(--color-status-warning-text);
+  --color-status-warning-solid: var(--color-status-warning-solid);
+  --color-status-error-bg-subtle: var(--color-status-error-bg-subtle);
+  --color-status-error-border: var(--color-status-error-border);
+  --color-status-error-text: var(--color-status-error-text);
+  --color-status-error-solid: var(--color-status-error-solid);
+
+  --radius-none: var(--radius-none);
+  --radius-xxs: var(--radius-xxs);
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-3xl: var(--radius-3xl);
+  --radius-4xl: var(--radius-4xl);
+  --radius-full: var(--radius-full);
+
+  --spacing-xxs: var(--spacing-xxs);
+  --spacing-xs: var(--spacing-xs);
+  --spacing-md: var(--spacing-md);
+  --spacing-lg: var(--spacing-lg);
+  --spacing-xl: var(--spacing-xl);
+  --spacing-2xl: var(--spacing-2xl);
+  --spacing-3xl: var(--spacing-3xl);
+  --spacing-4xl: var(--spacing-4xl);
+  --spacing-5xl: var(--spacing-5xl);
+  --spacing-6xl: var(--spacing-6xl);
+  --spacing-7xl: var(--spacing-7xl);
+  --spacing-8xl: var(--spacing-8xl);
+  --spacing-9xl: var(--spacing-9xl);
+  --spacing-10xl: var(--spacing-10xl);
+  --spacing-11xl: var(--spacing-11xl);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+  --shadow-focus-brand: var(--shadow-focus-brand);
+  --shadow-focus-error: var(--shadow-focus-error);
+
+  --font-sans: var(--font-display);
+  --font-display: var(--font-display);
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-display-2xl: var(--text-display-2xl);
+  --text-display-xl: var(--text-display-xl);
+  --text-display-lg: var(--text-display-lg);
+  --text-display-md: var(--text-display-md);
+  --text-display-sm: var(--text-display-sm);
+  --text-display-xs: var(--text-display-xs);
+  --text-xl: var(--text-xl);
+  --text-lg: var(--text-lg);
+  --text-md: var(--text-md);
+  --text-sm: var(--text-sm);
+  --text-xs: var(--text-xs);
+  --text-xxs: var(--text-xxs);
+
+  --color-background-primary: var(--color-background-primary);
+  --color-background-secondary: var(--color-background-secondary);
+  --color-background-tertiary: var(--color-background-tertiary);
+  --color-background-inverse: var(--color-background-inverse);
+  --color-status-success-background-subtle: var(--color-status-success-background-subtle);
+  --color-status-warning-background-subtle: var(--color-status-warning-background-subtle);
+  --color-status-error-background-subtle: var(--color-status-error-background-subtle);
+
+  --color-greyscale-0: var(--color-greyscale-0);
+  --color-greyscale-10: var(--color-greyscale-10);
+  --color-greyscale-15: var(--color-greyscale-15);
+  --color-greyscale-25: var(--color-greyscale-25);
+  --color-greyscale-200: var(--color-greyscale-200);
+  --color-greyscale-400: var(--color-greyscale-400);
+  --color-greyscale-500: var(--color-greyscale-500);
+  --color-greyscale-900: var(--color-greyscale-900);
+
+  --color-primary-50: var(--color-primary-50);
+  --color-primary-400: var(--color-primary-400);
+  --color-primary-500: var(--color-primary-500);
+  --color-primary-600: var(--color-primary-600);
+  --color-primary-900: var(--color-primary-900);
+}
+
+@media (prefers-color-scheme: dark) {
+  /* MIROON's Figma file does not yet define a dark palette; keep the app
+     light-only for now rather than guessing one. */
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Dual-handle price range slider (two overlapping <input type="range">
+   elements) used on the category/search filter page. */
+.price-range-thumb {
+  pointer-events: none;
+  height: 20px;
+}
+.price-range-thumb::-webkit-slider-thumb {
+  pointer-events: auto;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-background-primary, white);
+  border: 2px solid var(--color-brand-background, #89122e);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+.price-range-thumb::-moz-range-thumb {
+  pointer-events: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-background-primary, white);
+  border: 2px solid var(--color-brand-background, #89122e);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+.price-range-thumb::-webkit-slider-runnable-track {
+  background: transparent;
+}
+.price-range-thumb::-moz-range-track {
+  background: transparent;
+}
+
+/* Account area: modal + dropdown entrance */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes drawerIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* Admin panel: standard 48px controls (buttons, inputs, selects, date fields). */
+.admin-ui {
+  --control-height: 3rem;
+}
+
+/*
+ * Interaction polish (Dec 2026): every button and pill link eases its colour,
+ * border, shadow and transform changes, and presses in slightly when clicked.
+ * Kept in @layer base so any element's own transition-* / scale utilities still win.
+ */
+@layer base {
+  :where(button, [role="button"], a[class*="rounded-full"], a[class*="rounded-xl"], label[class*="rounded-full"]) {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  :where(button:not(:disabled), [role="button"], a[class*="rounded-full"]):active {
+    transform: scale(0.96);
+  }
+  /* Icons inside buttons and pill links nudge on hover: arrows slide, plus/heart icons grow a touch. */
+  :where(button, a[class*="rounded-full"]) > svg {
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (hover: hover) {
+    :where(a[class*="rounded-full"], button):hover > svg[data-motion="slide"],
+    .group:hover svg[data-motion="slide"] {
+      transform: translateX(3px);
+    }
+    :where(a[class*="rounded-full"], button):hover > svg[data-motion="grow"],
+    .group:hover svg[data-motion="grow"] {
+      transform: scale(1.12);
+    }
+  }
+  /* Wishlist heart pops when it is switched on. */
+  [aria-pressed="true"][aria-label*="উইশলিস্ট"] svg {
+    animation: heartPop 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    :where(button, [role="button"], a):active {
+      transform: none;
+    }
+  }
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.28); }
+  70% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+/* Cart / wishlist count bumps when it changes. */
+@keyframes badgePop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* Gift box badge shine. */
+@keyframes badgeShine {
+  0%, 55% { transform: translateX(0) skewX(-20deg); }
+  100% { transform: translateX(450%) skewX(-20deg); }
+}

@@ -1,3 +1,4 @@
+import { isDemoMode } from "@/lib/demo/mode";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Baloo_Da_2 } from "next/font/google";
@@ -52,6 +53,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="bn" className={`h-full antialiased ${googleSansFlex.variable} ${balooDa.variable}`}>
       <body className="min-h-full flex flex-col font-sans">
+        {isDemoMode() ? (
+          <div className="bg-[#181b25] px-4 py-1.5 text-center text-xs text-white">
+            Portfolio demo with sample data. Nothing is saved. Admin at /admin, any email and password.
+          </div>
+        ) : null}
         <StoreConfigProvider value={storeConfig}>{children}</StoreConfigProvider>
       </body>
     </html>

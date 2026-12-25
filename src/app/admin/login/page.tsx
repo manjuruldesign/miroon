@@ -186,6 +186,7 @@ function AdminLoginForm() {
           </h1>
           <p className="w-full text-[length:var(--text-md)] leading-[var(--leading-md)] text-[var(--color-text-secondary)]">
             Sign in to manage MIROON&apos;s catalog, orders, and content.
+            {process.env.NEXT_PUBLIC_DEMO_MODE === "1" || !process.env.NEXT_PUBLIC_SUPABASE_URL ? " Demo: any email and password works." : null}
           </p>
         </div>
 

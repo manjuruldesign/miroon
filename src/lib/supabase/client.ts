@@ -1,4 +1,6 @@
 import { createBrowserClient } from "@supabase/ssr";
+import { isDemoMode } from "@/lib/demo/mode";
+import { browserDemoClient } from "@/lib/demo/client";
 import type { Database } from "./database.types";
 
 // One year, for a "Keep me signed in" session.
@@ -15,6 +17,7 @@ export interface CreateClientOptions {
 }
 
 export function createClient(options?: CreateClientOptions) {
+  if (isDemoMode()) return browserDemoClient() as unknown as ReturnType<typeof createBrowserClient<Database>>;
   const persistSession = options?.persistSession ?? true;
 
   return createBrowserClient<Database>(

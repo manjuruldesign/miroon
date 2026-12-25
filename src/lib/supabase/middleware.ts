@@ -1,10 +1,14 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isDemoMode, DEMO_COOKIE } from "@/lib/demo/mode";
+import { createDemoClient } from "@/lib/demo/client";
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
-  const supabase = createServerClient(
+  const supabase = isDemoMode()
+    ? (createDemoClient(() => request.cookies.get(DEMO_COOKIE)?.value) as unknown as ReturnType<typeof createServerClient>)
+    : createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
     {
